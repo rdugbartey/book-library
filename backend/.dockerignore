@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.git/
+.DS_Store
+dist/
+node_modules/
+*.dump
+*.backup
+books.csv
+import_books.py
+compose.yaml
