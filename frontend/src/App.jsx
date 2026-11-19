@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_URL = 'http://127.0.0.1:8000/api/books/'
+const API_URL = 'http://127.0.0.1:8001/api/books/'
 
 function App() {
   const [books, setBooks] = useState([])
