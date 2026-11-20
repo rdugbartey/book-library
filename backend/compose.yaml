@@ -1,7 +1,6 @@
 services:
   db:
     image: postgres:18
-    container_name: book-library-db
     restart: unless-stopped
 
     environment:
@@ -19,34 +18,29 @@ services:
       retries: 5
 
   web:
-    build: .
-    container_name: book-library-backend
+    image: rdugbartey/book-library-backend:v1
     restart: unless-stopped
 
     env_file:
       - .env
 
     ports:
-      - "8000:8000"
+      - "8001:8000"
 
     depends_on:
       db:
         condition: service_healthy
 
     command: python manage.py runserver 0.0.0.0:8000
-  
+
   frontend:
-    build:
-      context: ../frontend
-      dockerfile: Dockerfile
-
-    image: book-library-frontend:v2
-    container_name: book-library-frontend
-
+    image: rdugbartey/book-library-frontend:v2
     restart: unless-stopped
 
     ports:
-      - "8080:80"
+      - "8081:80"
 
 volumes:
   postgres_data:
+    external: true
+    name: django_projects_postgres_data
